@@ -1,0 +1,26 @@
+{
+  "name": "aoc",
+  "private": true,
+  "author": {
+    "name": "Sten Indzeoski"
+  },
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "day": "bun run src/runner.ts",
+    "fmt": "bun fmt",
+    "new": "bun run src/scaffold.ts",
+    "test": "bun test",
+    "typecheck": "bun check"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "prettier": {
+    "singleQuote": true
+  }
+}
