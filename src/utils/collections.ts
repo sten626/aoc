@@ -64,6 +64,38 @@ export class Counter<K = string> extends Map<K, number> {
   }
 
   /**
+   * Decrements the count for `key` by `1`, clamping at `0`.
+   *
+   * @remarks
+   * If `key` is already at `0` or not present, it returns `0` without inserting
+   * a missing key.
+   *
+   * @param key - The key whose count should be decremented.
+   * @returns The updated count for `key`, or `0` if already at `0`.
+   */
+  subtract(key: K): number {
+    const next = this.get(key) - 1;
+
+    if (next < 0) {
+      return 0;
+    }
+
+    this.set(key, next);
+    return next;
+  }
+
+  /**
+   * Computes the sum of all counts in this `Counter`.
+   *
+   * @returns The total sum of all counts, or `0` if empty.
+   */
+  total(): number {
+    return this.entries()
+      .map(([_, count]) => count)
+      .reduce((prev, cur) => prev + cur, 0);
+  }
+
+  /**
    * Increments counts for every item in `iterable`.
    *
    * @param iterable - Items to count and add to this instance.

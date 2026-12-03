@@ -10,7 +10,7 @@
       "request": "launch",
       "name": "Debug File",
       "program": "src/runner.ts",
-      "args": ["1"],
+      "args": ["2"],
       "cwd": "${workspaceFolder}",
       "stopOnEntry": false,
       "watchMode": false

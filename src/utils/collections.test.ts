@@ -103,4 +103,31 @@ describe('Counter', () => {
     expect(counter.leastCommon(0)).toEqual([]);
     expect(counter.leastCommon(-1)).toEqual([]);
   });
+
+  test('subtract decrements count down to 0 without inserting missing keys', () => {
+    const counter = new Counter(['a', 'a', 'b']);
+
+    expect(counter.subtract('a')).toBe(1);
+    expect(counter.get('a')).toBe(1);
+    expect(counter.subtract('a')).toBe(0);
+    expect(counter.get('a')).toBe(0);
+    expect(counter.subtract('a')).toBe(0);
+    expect(counter.get('a')).toBe(0);
+
+    expect(counter.subtract('missing')).toBe(0);
+    expect(counter.has('missing')).toBe(false);
+  });
+
+  test('total returns the sum of all counts', () => {
+    expect(new Counter().total()).toBe(0);
+
+    const counter = new Counter(['a', 'b', 'a', 'c', 'a']);
+    expect(counter.total()).toBe(5);
+
+    counter.subtract('a');
+    expect(counter.total()).toBe(4);
+
+    counter.increment('d');
+    expect(counter.total()).toBe(5);
+  });
 });
