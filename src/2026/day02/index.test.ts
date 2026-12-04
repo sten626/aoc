@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+
 import { part1, part2 } from './index.ts';
 
 describe('2026 Day 2', () => {

@@ -17,3 +17,31 @@ export function* enumerate<T>(
     n++;
   }
 }
+
+export function range(start: number): Generator<number>;
+export function range(
+  start: number,
+  stop: number,
+  step?: number,
+): Generator<number>;
+export function* range(
+  startOrStop: number,
+  stop?: number,
+  step?: number,
+): Generator<number> {
+  let start = 0;
+
+  if (stop === undefined) {
+    stop = startOrStop;
+  } else {
+    start = startOrStop;
+  }
+
+  if (step === undefined) {
+    step = 1;
+  }
+
+  for (let i = start; i < stop; i += step) {
+    yield i;
+  }
+}
