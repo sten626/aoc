@@ -18,7 +18,24 @@ export function* enumerate<T>(
   }
 }
 
-export function range(start: number): Generator<number>;
+/**
+ * Yields a sequence of numbers from `0` up to, but not including, `stop`.
+ *
+ * @param stop - Exclusive upper bound for the sequence.
+ * @returns A generator yielding numbers from `0` through `stop - 1`.
+ */
+export function range(stop: number): Generator<number>;
+
+/**
+ * Yields a sequence of numbers from `start` up to, but not including, `stop`,
+ * using `step` as the increment.
+ *
+ * @param start - Inclusive starting value.
+ * @param stop - Exclusive ending value.
+ * @param step - Difference between consecutive values (defaults to `1`).
+ * @returns A generator yielding values in the requested interval.
+ * @throws RangeError - Thrown if `step` is `0`.
+ */
 export function range(
   start: number,
   stop: number,
@@ -41,7 +58,17 @@ export function* range(
     step = 1;
   }
 
-  for (let i = start; i < stop; i += step) {
-    yield i;
+  if (step === 0) {
+    throw new RangeError('range step cannot be zero');
+  }
+
+  if (step > 0) {
+    for (let i = start; i < stop; i += step) {
+      yield i;
+    }
+  } else {
+    for (let i = start; i > stop; i += step) {
+      yield i;
+    }
   }
 }
